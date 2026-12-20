@@ -1,0 +1,2 @@
+document.addEventListener('submit', event => { if (event.target.matches('form.vertice-form')) event.preventDefault(); });
+document.addEventListener('click', event => { const button = event.target.closest('form.vertice-form button[type="button"]'); if (!button) return; const form = button.closest('form.vertice-form'); const status = form.querySelector('.vertice-form__notice'); if (status) status.textContent = 'Esta demonstração estática não transmitiu nem armazenou informações. Use apenas dados fictícios.'; form.reset(); });
