@@ -26,6 +26,6 @@ Playwright cobre desktop e mobile, links/rotas, menu, projetos, galeria, formul�
 
 ## Hospedagem
 
-URL pretendida: <https://gabrieljulio-dev.github.io/vertice-arquitetura-demo/>. O projeto usa um repositório GitHub separado e Pages por Actions. O endereço só deve ser considerado válido quando a página publicada e os testes remotos forem confirmados.
+URL pública validada: <https://gabrieljulio-dev.github.io/vertice-arquitetura-demo/>. GitHub Pages entrega a branch `main` por Actions após a auditoria pública e os testes passarem. HTTPS está obrigatório. Os testes passaram localmente, no Actions e na URL pública.
 
 Ver [auditoria de segurança](SECURITY_REVIEW.md) e [configuração Pages](HOSTING_GITHUB_PAGES.md).
