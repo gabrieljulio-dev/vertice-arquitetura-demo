@@ -22,7 +22,7 @@ npx playwright install chromium
 npm test
 ```
 
-Playwright cobre desktop e mobile, links/rotas, menu, projetos, galeria, formulários, armazenamento local, console e axe-core. Lighthouse não faz parte da publicação para evitar otimizações de pontuação fora do escopo.
+Playwright cobre desktop e mobile, links/rotas, menu, projetos, galeria, formulários, geometria dos campos, armazenamento local, console e axe-core. São 18 testes aprovados localmente, no Actions e na URL publicada. Lighthouse não faz parte da publicação para evitar otimizações de pontuação fora do escopo.
 
 ## Hospedagem
 
