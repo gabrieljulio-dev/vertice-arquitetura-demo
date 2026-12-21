@@ -96,15 +96,16 @@ em { color: var(--vertice-olive); font-style: italic; }
 .vertice-page-content { padding: 1.75rem var(--vertice-gutter) clamp(5rem, 9vw, 9rem); }
 .vertice-page-featured img, .vertice-article__image img { width: 100%; object-fit: cover; }
 .vertice-contact-layout { padding: 1rem var(--vertice-gutter) clamp(5rem, 9vw, 9rem); }
-.vertice-contact-layout .wp-block-columns { gap: clamp(2rem, 7vw, 7rem); }
+.vertice-contact-layout .wp-block-columns { gap: clamp(2rem, 5vw, 5rem); }
 .vertice-contact-image img { width: 100%; height: auto; object-fit: cover; }
-.vertice-form { display: grid; gap: .7rem; padding: clamp(1.4rem, 3.5vw, 3rem); border: 1px solid var(--vertice-line); background: var(--vertice-white); }
+.vertice-form { box-sizing: border-box; width: 100%; display: grid; gap: .55rem; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--vertice-line); background: var(--vertice-white); }
 .vertice-form label { margin-top: .55rem; font-size: .78rem; font-weight: 700; }
 .vertice-form label span { color: var(--vertice-olive); }
-.vertice-form input, .vertice-form select, .vertice-form textarea { width: 100%; min-height: 3rem; padding: .8rem; border: 1px solid #99998e; border-radius: 0; background: var(--vertice-white); color: var(--vertice-graphite); }
+.vertice-form input, .vertice-form select, .vertice-form textarea { box-sizing: border-box; width: 100%; min-height: 3rem; padding: .6rem .8rem; border: 1px solid #99998e; border-radius: 0; background: var(--vertice-white); color: var(--vertice-graphite); }
 .vertice-form textarea { min-height: 8rem; resize: vertical; }
 .vertice-form button { justify-self: start; margin-top: .55rem; cursor: pointer; }
 .vertice-form__notice { min-height: 1.4rem; margin: 0; color: var(--vertice-olive-dark); font-size: .83rem; }
+.vertice-form__notice:empty { display: none; }
 .vertice-form__privacy { margin: .4rem 0; color: #5c5d56; font-size: .74rem; }
 .vertice-archive-heading { padding-inline: var(--vertice-gutter); }
 .vertice-project-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 var(--vertice-gutter) 2.5rem; }

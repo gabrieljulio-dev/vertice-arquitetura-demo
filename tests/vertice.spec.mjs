@@ -82,6 +82,42 @@ test("form interactions do not send requests or store field values", async ({ pa
   expect(stored).not.toContain("Texto fictício de teste.");
 });
 
+test("contact forms have compact spacing, usable widths, and correctly sized controls", async ({ page }, testInfo) => {
+  const viewportWidth = testInfo.project.name === "mobile-chromium" ? 390 : 1440;
+  await page.setViewportSize({ width: viewportWidth, height: viewportWidth < 600 ? 844 : 1000 });
+  for (const route of ["contato/", "mensagem/"]) {
+    await page.goto(route);
+    const result = await page.locator("form.vertice-form").evaluate(form => {
+      const rect = element => {
+        const box = element.getBoundingClientRect();
+        return { x: box.x, y: box.y, right: box.right, width: box.width, height: box.height };
+      };
+      const firstLabel = form.querySelector("label");
+      return {
+        form: rect(form),
+        firstLabel: rect(firstLabel),
+        controls: [...form.querySelectorAll("input:not([type=hidden]), select")].map(rect),
+        textarea: rect(form.querySelector("textarea")),
+        noticeHidden: getComputedStyle(form.querySelector(".vertice-form__notice")).display === "none",
+        parentWidth: form.parentElement.getBoundingClientRect().width
+      };
+    });
+    expect(result.noticeHidden, `${route} has no reserved blank notice space`).toBeTruthy();
+    expect(result.firstLabel.y - result.form.y, `${route} has no large blank space before the first field`).toBeLessThan(60);
+    expect(result.form.width, `${route} form uses the available column width`).toBeGreaterThan(result.parentWidth * 0.9);
+    expect(result.form.width).toBeLessThanOrEqual(result.parentWidth + 1);
+    for (const control of result.controls) {
+      expect(control.height, `${route} single-line field height`).toBeGreaterThanOrEqual(44);
+      expect(control.height, `${route} single-line field height`).toBeLessThanOrEqual(52);
+      expect(control.right, `${route} field fits inside the form`).toBeLessThanOrEqual(result.form.right - 1);
+    }
+    expect(result.textarea.height, `${route} message field remains taller`).toBeGreaterThanOrEqual(120);
+    const pageName = route === "contato/" ? "contact" : "message";
+    const device = viewportWidth === 390 ? "mobile" : "desktop";
+    await page.screenshot({ path: path.resolve("artifacts/captures", `${pageName}-${viewportWidth}-${device}.png`), fullPage: true });
+  }
+});
+
 test("desktop and mobile layouts have no horizontal overflow and save captures", async ({ page }, testInfo) => {
   const captureDir = path.resolve("artifacts/captures");
   await mkdir(captureDir, { recursive: true });
