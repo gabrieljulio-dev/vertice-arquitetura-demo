@@ -1,18 +1,25 @@
-# Vértice Arquitetura — demonstração estática
+# Vértice Arquitetura — demonstração estática 2.1
 
-**Demonstração fictícia para portfólio.** Esta versão pública é uma exportação estática das páginas públicas de um projeto desenvolvido originalmente em WordPress, com tema de blocos personalizado. A instalação WordPress e o banco de dados permanecem locais e o repositório de desenvolvimento permanece privado.
+**Demonstração fictícia para portfólio:** esta versão pública é uma exportação estática das páginas públicas de um projeto desenvolvido originalmente em WordPress, com tema personalizado. A instalação WordPress, banco de dados e administração permanecem locais; o repositório de desenvolvimento permanece privado.
 
 ## Conteúdo
 
 - Página inicial e páginas institucionais.
-- Arquivo de projetos com filtros e seis páginas de projetos com imagens e galerias.
+- Arquivo de projetos com filtros e seis projetos com imagens e galerias.
 - Seis serviços e três artigos.
-- Navegação mobile e responsividade preservadas do tema.
-- Formulários apenas cenográficos: o botão mostra uma confirmação local; nada é transmitido, salvo ou encaminhado. Use somente texto fictício.
+- Navegação mobile e layouts responsivos.
+- Formulários demonstrativos: mostram confirmação no próprio navegador. Não transmitem, encaminham nem armazenam dados.
 
-Arquivos publicados pelo Pages ficam em `site/`. A pasta contém apenas HTML, CSS, JavaScript e mídia; não há PHP, banco ou arquivos de configuração do WordPress.
+O GitHub Pages publica somente `site/`, composto por HTML, CSS, JavaScript e mídia. Não há PHP, banco, painel ou backend.
 
-## QA
+## Testes da publicação 2.1
+
+- Auditoria do pacote: 88 arquivos e 975 referências internas resolvidas; sem arquivos de servidor/banco ou caminhos locais/admin.
+- Playwright público: 18/18 em desktop e mobile; rotas, projetos, galerias, filtros, menu, formulários locais, dimensões de campos, overflow, axe-core e console.
+- GitHub Actions: auditoria, Playwright e deploy concluídos com sucesso no run [51417099418](https://github.com/gabrieljulio-dev/vertice-arquitetura-demo/actions/runs/51417099418).
+- Lighthouse: três execuções por perfil; medianas e limitações em [hospedagem](HOSTING_GITHUB_PAGES.md).
+
+## Execução local
 
 Requer Node.js e Chromium do Playwright.
 
@@ -22,10 +29,6 @@ npx playwright install chromium
 npm test
 ```
 
-Playwright cobre desktop e mobile, links/rotas, menu, projetos, galeria, formulários, geometria dos campos, armazenamento local, console e axe-core. São 18 testes aprovados localmente, no Actions e na URL publicada. Lighthouse não faz parte da publicação para evitar otimizações de pontuação fora do escopo.
+URL pública HTTPS: <https://gabrieljulio-dev.github.io/vertice-arquitetura-demo/>.
 
-## Hospedagem
-
-URL pública validada: <https://gabrieljulio-dev.github.io/vertice-arquitetura-demo/>. GitHub Pages entrega a branch `main` por Actions após a auditoria pública e os testes passarem. HTTPS está obrigatório. Os testes passaram localmente, no Actions e na URL pública.
-
-Ver [auditoria de segurança](SECURITY_REVIEW.md) e [configuração Pages](HOSTING_GITHUB_PAGES.md).
+Consulte a [revisão de segurança](SECURITY_REVIEW.md) e a [configuração e validação do Pages](HOSTING_GITHUB_PAGES.md).

@@ -1,13 +1,13 @@
-# Revisão de segurança da publicação estática
+# Revisão de segurança — demonstração estática Vértice 2.1
 
-Escopo revisado: somente `site/`, que é o artefato enviado ao GitHub Pages.
+Publicação revisada e feita a partir da exportação do checkpoint WordPress `0e99de4da2ae430fcfaa3ae51b18b3050825e3c5`. O commit público de conteúdo é `6fd39c23fb2f3074ac9127d3a9edd29d64c56742`; o histórico anterior foi preservado.
 
-- Exportadas páginas públicas do WordPress local. Contas e rotas administrativas não foram exportadas.
-- HTML, CSS, JS e mídia somente. Nenhum PHP, dump SQL, `wp-config.php`, credencial, cookie, sessão, log administrativo ou banco.
-- Rotas de exemplo padrão “Hello world” e `category/uncategorized` removidas.
-- Links internos e recursos usam o caminho de projeto `/vertice-arquitetura-demo/`.
-- O código de formulário estático não lê valores digitados, não envia requisição e não usa armazenamento local. Os botões apenas exibem uma confirmação genérica e resetam os campos.
-- A marca e o conteúdo são identificados como fictícios; a página indica que o site é uma demonstração estática exportada de WordPress.
-- O repositório público contém o artefato estático e verificações do próprio artefato. A instalação e o repositório de desenvolvimento WordPress não são copiados.
+- O commit publicado contém somente `site/`: 88 arquivos e 975 referências internas verificadas.
+- Inclui somente HTML, CSS, JavaScript e mídia. Não inclui PHP, banco/dump, `wp-config.php`, credenciais, sessões/cookies, conteúdo administrativo ou backups.
+- Rotas, recursos e links usam o prefixo de projeto do GitHub Pages.
+- Os formulários têm comportamento exclusivamente local: exibem confirmação, sem transmissão, encaminhamento ou armazenamento.
+- Marca, conteúdo e projetos identificam-se como fictícios; o rodapé informa que é uma demonstração estática de projeto originalmente desenvolvido em WordPress.
+- O workflow validou o artefato antes do deploy; Actions run `51417099418` terminou com qualidade e publicação aprovadas.
+- A suíte Playwright pública passou 18/18 em desktop e mobile, incluindo axe-core nas páginas principais, navegação, formulários, imagens de projetos/galerias e console.
 
-Antes de publicar, `scripts/audit-public.mjs` percorre todos os arquivos de `site/` e rejeita extensões de servidor/banco, caminhos locais e referências a endpoints administrativos. O Playwright valida rotas, interações, console, responsividade e acessibilidade. Resultado da execução é registrado em `HOSTING_GITHUB_PAGES.md`.
+Este escopo cobre o conteúdo implantado, não certifica segurança de uma futura instalação WordPress de produção. A demonstração não tem administração nem backend.
